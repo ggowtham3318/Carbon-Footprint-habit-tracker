@@ -1,0 +1,6 @@
+{
+  "name": "Carbon Footprint & Habit Tracker",
+  "description": "A comprehensive, highly polished calculator, daily sustainable habit logger, and Gemini-powered personal eco-advisor that helps you track, visualize, and reduce your carbon footprint.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
