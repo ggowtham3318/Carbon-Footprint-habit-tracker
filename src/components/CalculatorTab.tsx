@@ -64,49 +64,65 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
       {/* Questionnaire Form (8 columns) */}
       <div className="glass-panel rounded-[32px] lg:col-span-8 overflow-hidden shadow-xs">
         {/* Navigation horizontal tabs for segments */}
-        <div className="flex border-b border-white/30 bg-white/20 p-2 gap-1 backdrop-blur-md">
+        <div role="tablist" aria-label="Calculator Sections" className="flex border-b border-white/30 bg-white/20 p-2 gap-1 backdrop-blur-md">
           <button
+            id="tab-calc-transport"
+            role="tab"
+            aria-selected={activeSection === 'transport'}
+            aria-controls="transport-calculator"
             onClick={() => setActiveSection('transport')}
             className={`flex-1 flex items-center justify-center gap-2 py-3 px-1 rounded-2xl text-xs font-bold tracking-wide transition ${
               activeSection === 'transport'
                 ? 'bg-white/70 text-emerald-950 border border-white/40 shadow-2xs'
-                : 'text-emerald-900/60 hover:bg-white/30 hover:text-emerald-950'
+                : 'text-emerald-900 hover:bg-white/30 hover:text-emerald-950'
             }`}
           >
-            <Car className="w-4 h-4" />
+            <Car className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Transport</span>
           </button>
           <button
+            id="tab-calc-energy"
+            role="tab"
+            aria-selected={activeSection === 'energy'}
+            aria-controls="energy-calculator"
             onClick={() => setActiveSection('energy')}
             className={`flex-1 flex items-center justify-center gap-2 py-3 px-1 rounded-2xl text-xs font-bold tracking-wide transition ${
               activeSection === 'energy'
                 ? 'bg-white/70 text-emerald-950 border border-white/40 shadow-2xs'
-                : 'text-emerald-900/60 hover:bg-white/30 hover:text-emerald-950'
+                : 'text-emerald-900 hover:bg-white/30 hover:text-emerald-950'
             }`}
           >
-            <Flame className="w-4 h-4" />
+            <Flame className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Home Energy</span>
           </button>
           <button
+            id="tab-calc-food"
+            role="tab"
+            aria-selected={activeSection === 'food'}
+            aria-controls="food-calculator"
             onClick={() => setActiveSection('food')}
             className={`flex-1 flex items-center justify-center gap-2 py-3 px-1 rounded-2xl text-xs font-bold tracking-wide transition ${
               activeSection === 'food'
                 ? 'bg-white/70 text-emerald-950 border border-white/40 shadow-2xs'
-                : 'text-emerald-900/60 hover:bg-white/30 hover:text-emerald-950'
+                : 'text-emerald-900 hover:bg-white/30 hover:text-emerald-950'
             }`}
           >
-            <Apple className="w-4 h-4" />
+            <Apple className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Food & Diet</span>
           </button>
           <button
+            id="tab-calc-consumption"
+            role="tab"
+            aria-selected={activeSection === 'consumption'}
+            aria-controls="consumption-calculator"
             onClick={() => setActiveSection('consumption')}
             className={`flex-1 flex items-center justify-center gap-2 py-3 px-1 rounded-2xl text-xs font-bold tracking-wide transition ${
               activeSection === 'consumption'
                 ? 'bg-white/70 text-emerald-950 border border-white/40 shadow-2xs'
-                : 'text-emerald-900/60 hover:bg-white/30 hover:text-emerald-950'
+                : 'text-emerald-900 hover:bg-white/30 hover:text-emerald-950'
             }`}
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">Consumption</span>
           </button>
         </div>
@@ -115,7 +131,7 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
         <div className="p-6 sm:p-8 min-h-[350px]">
           {/* SECTION 1: TRANSPORT */}
           {activeSection === 'transport' && (
-            <div id="transport-calculator" className="space-y-6 animate-fade-in text-emerald-950">
+            <div id="transport-calculator" role="tabpanel" aria-labelledby="tab-calc-transport" className="space-y-6 animate-fade-in text-emerald-950">
               <div className="border-b border-white/30 pb-4">
                 <h3 className="text-lg font-bold text-emerald-950 font-display flex items-center gap-2">
                   <Car className="text-emerald-700" />
@@ -129,7 +145,7 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               {/* Slider: Car Miles */}
               <div className="space-y-2">
                 <div className="flex justify-between items-baseline">
-                  <label className="text-sm font-bold text-emerald-900 font-sans flex items-center gap-1">
+                  <label htmlFor="slider-car-miles" className="text-sm font-bold text-emerald-900 font-sans flex items-center gap-1">
                     Car Travel
                   </label>
                   <span className="text-xs font-mono font-bold text-emerald-950 bg-white/50 px-2.5 py-1 rounded-lg border border-white/40 shadow-2xs">
@@ -137,6 +153,7 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                   </span>
                 </div>
                 <input
+                  id="slider-car-miles"
                   type="range"
                   min="0"
                   max="500"
@@ -145,7 +162,7 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                   onChange={(e) => updateTransport('carMilesPerWeek', parseInt(e.target.value) || 0)}
                   className="w-full h-2 bg-emerald-900/10 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
-                <div className="flex justify-between text-[11px] font-mono text-emerald-800/50">
+                <div className="flex justify-between text-[11px] font-mono text-emerald-800">
                   <span>0 miles</span>
                   <span>Average: 120 mi</span>
                   <span>500+ miles</span>
@@ -155,8 +172,8 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               {/* Car Fuel Type Selection */}
               {data.transport.carMilesPerWeek > 0 && (
                 <div className="space-y-2 pt-2">
-                  <label className="text-sm font-bold text-emerald-900 font-sans">Car Engine Type</label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <label id="label-engine-type" className="text-sm font-bold text-emerald-900 font-sans">Car Engine Type</label>
+                  <div role="radiogroup" aria-labelledby="label-engine-type" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {[
                       { id: 'gasoline', label: 'Gasoline', desc: 'Standard ICE' },
                       { id: 'diesel', label: 'Diesel', desc: 'Higher oxides' },
@@ -166,15 +183,17 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                       <button
                         key={item.id}
                         type="button"
+                        role="radio"
+                        aria-checked={data.transport.carFuelType === item.id}
                         onClick={() => updateTransport('carFuelType', item.id)}
                         className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition ${
                           data.transport.carFuelType === item.id
                             ? 'border-emerald-600 bg-white/70 text-emerald-950 shadow-2xs'
-                            : 'border-white/30 hover:border-white/50 text-emerald-900/60 bg-white/20'
+                            : 'border-white/30 hover:border-white/50 text-emerald-900 bg-white/20'
                         }`}
                       >
                         <span className="text-xs font-bold leading-none">{item.label}</span>
-                        <span className="text-[10px] text-emerald-800/50 mt-1 font-mono leading-none">{item.desc}</span>
+                        <span className="text-[10px] text-emerald-850 mt-1 font-mono leading-none">{item.desc}</span>
                       </button>
                     ))}
                   </div>
@@ -184,12 +203,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               {/* Public Transit Hours */}
               <div className="space-y-2 pt-4 border-t border-white/30">
                 <div className="flex justify-between items-baseline">
-                  <label className="text-sm font-bold text-emerald-900 font-sans">Public Transit usage</label>
+                  <label htmlFor="slider-public-transit" className="text-sm font-bold text-emerald-900 font-sans">Public Transit usage</label>
                   <span className="text-xs font-mono font-bold text-emerald-950 bg-white/50 px-2.5 py-1 rounded-lg border border-white/40 shadow-2xs">
                     {data.transport.publicTransitHoursPerWeek} hours / week
                   </span>
                 </div>
                 <input
+                  id="slider-public-transit"
                   type="range"
                   min="0"
                   max="40"
@@ -243,13 +263,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
 
           {/* SECTION 2: ENERGY */}
           {activeSection === 'energy' && (
-            <div id="energy-calculator" className="space-y-6 animate-fade-in text-emerald-950">
+            <div id="energy-calculator" role="tabpanel" aria-labelledby="tab-calc-energy" className="space-y-6 animate-fade-in text-emerald-950">
               <div className="border-b border-white/30 pb-4">
                 <h3 className="text-lg font-bold text-emerald-950 font-display flex items-center gap-2">
                   <Flame className="text-emerald-700" />
                   Household Utilities & Power
                 </h3>
-                <p className="text-xs text-emerald-800/70 mt-1 font-sans">
+                <p className="text-xs text-emerald-800 mt-1 font-sans">
                   Powering residential heating, appliances, and peak air conditioning takes heavy carbon footprint toll.
                 </p>
               </div>
@@ -257,12 +277,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               {/* Electricity usage in Kwh */}
               <div className="space-y-2">
                 <div className="flex justify-between items-baseline">
-                  <label className="text-sm font-bold text-emerald-900 font-sans">Monthly Electricity Usage</label>
+                  <label htmlFor="slider-electricity" className="text-sm font-bold text-emerald-900 font-sans">Monthly Electricity Usage</label>
                   <span className="text-xs font-mono font-bold text-emerald-950 bg-white/50 px-2.5 py-1 rounded-lg border border-white/40 shadow-2xs">
                     {data.energy.electricityKwhPerMonth} kWh / month
                   </span>
                 </div>
                 <input
+                  id="slider-electricity"
                   type="range"
                   min="50"
                   max="1500"
@@ -271,7 +292,7 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                   onChange={(e) => updateEnergy('electricityKwhPerMonth', parseInt(e.target.value) || 0)}
                   className="w-full h-2 bg-emerald-900/10 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
-                <div className="flex justify-between text-[11px] font-mono text-emerald-800/50">
+                <div className="flex justify-between text-[11px] font-mono text-emerald-800">
                   <span>50 kWh (Very low)</span>
                   <span>Average: ~350 kWh</span>
                   <span>1500 kWh (Heavy use)</span>
@@ -282,10 +303,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               <div className="bg-white/40 rounded-2xl p-4 border border-white/40 flex items-center justify-between shadow-2xs">
                 <div>
                   <span className="text-xs font-bold text-emerald-950 block font-display">Household Rooftop Solar Integration?</span>
-                  <span className="text-[10px] text-emerald-800/60 font-sans">Reduces net grid power footprint draw by up to 85%.</span>
+                  <span className="text-[10px] text-emerald-800 font-sans">Reduces net grid power footprint draw by up to 85%.</span>
                 </div>
                 <button
                   type="button"
+                  role="switch"
+                  aria-checked={data.energy.hasSolar}
+                  aria-label="Household Rooftop Solar Integration"
                   onClick={() => updateEnergy('hasSolar', !data.energy.hasSolar)}
                   className={`relative w-11 h-6 rounded-full transition-colors duration-200 outline-hidden ${
                     data.energy.hasSolar ? 'bg-emerald-600' : 'bg-white/30'
@@ -301,8 +325,8 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
 
               {/* Heating Fuel Type */}
               <div className="space-y-2 pt-4 border-t border-white/30">
-                <label className="text-sm font-bold text-emerald-900 font-sans">Main Home Heating Fuel</label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <label id="label-heating-fuel" className="text-sm font-bold text-emerald-900 font-sans">Main Home Heating Fuel</label>
+                <div role="radiogroup" aria-labelledby="label-heating-fuel" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
                     { id: 'naturalGas', label: 'Natural Gas', desc: 'Fossil gas burner' },
                     { id: 'heatingOil', label: 'Heating Oil', desc: 'High carbons' },
@@ -312,15 +336,17 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                     <button
                       key={item.id}
                       type="button"
+                      role="radio"
+                      aria-checked={data.energy.heatingFuel === item.id}
                       onClick={() => updateEnergy('heatingFuel', item.id)}
                       className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition ${
                         data.energy.heatingFuel === item.id
                           ? 'border-emerald-600 bg-white/70 text-emerald-950 shadow-2xs'
-                          : 'border-white/30 hover:border-white/50 text-emerald-900/60 bg-white/20'
+                          : 'border-white/30 hover:border-white/50 text-emerald-900 bg-white/20'
                       }`}
                     >
                       <span className="text-xs font-bold leading-none">{item.label}</span>
-                      <span className="text-[10px] text-emerald-800/50 mt-1 font-mono leading-none">{item.desc}</span>
+                      <span className="text-[10px] text-emerald-850 mt-1 font-mono leading-none">{item.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -330,12 +356,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               {data.energy.heatingFuel !== 'none' && (
                 <div className="space-y-2 pt-2 animate-fade-in">
                   <div className="flex justify-between items-baseline">
-                    <label className="text-sm font-bold text-emerald-900 font-sans">Heating Fuel Cost / Month</label>
+                    <label htmlFor="slider-heating-cost" className="text-sm font-bold text-emerald-900 font-sans">Heating Fuel Cost / Month</label>
                     <span className="text-xs font-mono font-bold text-emerald-950 bg-white/50 px-2 py-0.5 rounded-lg border border-white/20">
                       ${data.energy.heatingFuelCostPerMonth} USD
                     </span>
                   </div>
                   <input
+                    id="slider-heating-cost"
                     type="range"
                     min="0"
                     max="300"
@@ -356,21 +383,21 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
 
           {/* SECTION 3: FOOD */}
           {activeSection === 'food' && (
-            <div id="food-calculator" className="space-y-6 animate-fade-in text-emerald-950">
+            <div id="food-calculator" role="tabpanel" aria-labelledby="tab-calc-food" className="space-y-6 animate-fade-in text-emerald-950">
               <div className="border-b border-white/30 pb-4">
                 <h3 className="text-lg font-bold text-emerald-950 font-display flex items-center gap-2">
                   <Apple className="text-emerald-700" />
                   Dietary Patterns & Agriculture
                 </h3>
-                <p className="text-xs text-emerald-800/70 mt-1 font-sans">
+                <p className="text-xs text-emerald-800 mt-1 font-sans">
                   Livestock, land expansion, compost-free food rotting, and global distributions are heavy carbon elements.
                 </p>
               </div>
 
               {/* Diet Type Segments */}
               <div className="space-y-2">
-                <label className="text-sm font-bold text-emerald-900 font-sans">Primary Eating Habits</label>
-                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <label id="label-diet-type" className="text-sm font-bold text-emerald-900 font-sans">Primary Eating Habits</label>
+                <div role="radiogroup" aria-labelledby="label-diet-type" className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                   {[
                     { id: 'heavyMeat', label: 'Heavy Meat', desc: 'Meat with most meals' },
                     { id: 'balanced', label: 'Omnivore', desc: 'Typical meat/poultry diet' },
@@ -380,15 +407,17 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                     <button
                       key={item.id}
                       type="button"
+                      role="radio"
+                      aria-checked={data.food.dietType === item.id}
                       onClick={() => updateFood('dietType', item.id)}
                       className={`p-3.5 rounded-2xl border text-left flex flex-col justify-between transition ${
                         data.food.dietType === item.id
                           ? 'border-emerald-600 bg-white/70 text-emerald-950 shadow-2xs'
-                          : 'border-white/30 hover:border-white/50 text-emerald-900/60 bg-white/20'
+                          : 'border-white/30 hover:border-white/50 text-emerald-900 bg-white/20'
                       }`}
                     >
                       <span className="text-xs font-bold leading-none">{item.label}</span>
-                      <span className="text-[10px] text-emerald-800/50 mt-1.5 font-mono leading-relaxed">{item.desc}</span>
+                      <span className="text-[10px] text-emerald-850 mt-1.5 font-mono leading-relaxed">{item.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -396,8 +425,8 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
 
               {/* Food Waste Rate */}
               <div className="space-y-2 pt-4 border-t border-white/30">
-                <label className="text-sm font-bold text-emerald-900 font-sans">Estimated Kitchen Food Waste</label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <label id="label-food-waste" className="text-sm font-bold text-emerald-900 font-sans">Estimated Kitchen Food Waste</label>
+                <div role="radiogroup" aria-labelledby="label-food-waste" className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
                     { id: 'none', label: 'Zero Waste', desc: 'Eat leftover meals' },
                     { id: 'low', label: 'Low Waste', desc: 'Very minimal spoils' },
@@ -407,15 +436,17 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                     <button
                       key={item.id}
                       type="button"
+                      role="radio"
+                      aria-checked={data.food.foodWastePct === item.id}
                       onClick={() => updateFood('foodWastePct', item.id)}
                       className={`p-3 rounded-2xl border text-left flex flex-col justify-between transition ${
                         data.food.foodWastePct === item.id
                           ? 'border-emerald-600 bg-white/70 text-emerald-950 shadow-2xs'
-                          : 'border-white/30 hover:border-white/50 text-emerald-900/60 bg-white/20'
+                          : 'border-white/30 hover:border-white/50 text-emerald-900 bg-white/20'
                       }`}
                     >
                       <span className="text-xs font-bold leading-none">{item.label}</span>
-                      <span className="text-[10px] text-emerald-800/50 mt-1 font-mono leading-none">{item.desc}</span>
+                      <span className="text-[10px] text-emerald-850 mt-1 font-mono leading-none">{item.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -424,12 +455,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               {/* Local Food slider */}
               <div className="space-y-2 pt-4 border-t border-white/30">
                 <div className="flex justify-between items-baseline">
-                  <label className="text-sm font-bold text-emerald-900 font-sans">Regional / Locally Sourced Food</label>
+                  <label htmlFor="slider-local-food" className="text-sm font-bold text-emerald-900 font-sans">Regional / Locally Sourced Food</label>
                   <span className="text-xs font-mono font-bold text-emerald-950 bg-white/50 px-2.5 py-1 rounded-lg border border-white/40 shadow-2xs">
                     {data.food.localFoodPct}% of grocery cart
                   </span>
                 </div>
                 <input
+                  id="slider-local-food"
                   type="range"
                   min="0"
                   max="100"
@@ -438,7 +470,7 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                   onChange={(e) => updateFood('localFoodPct', parseInt(e.target.value) || 0)}
                   className="w-full h-2 bg-emerald-900/10 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
-                <div className="flex justify-between text-[11px] font-mono text-emerald-800/50">
+                <div className="flex justify-between text-[11px] font-mono text-emerald-800">
                   <span>0% (All global imports)</span>
                   <span>50% (Standard focus)</span>
                   <span>100% (Strictly regional)</span>
@@ -449,13 +481,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
 
           {/* SECTION 4: CONSUMPTION */}
           {activeSection === 'consumption' && (
-            <div id="consumption-calculator" className="space-y-6 animate-fade-in text-emerald-950">
+            <div id="consumption-calculator" role="tabpanel" aria-labelledby="tab-calc-consumption" className="space-y-6 animate-fade-in text-emerald-950">
               <div className="border-b border-white/30 pb-4">
                 <h3 className="text-lg font-bold text-emerald-950 font-display flex items-center gap-2">
                   <ShoppingBag className="text-emerald-700" />
                   Commercial Shopping & Consumption
                 </h3>
-                <p className="text-xs text-emerald-800/70 mt-1 font-sans">
+                <p className="text-xs text-emerald-800 mt-1 font-sans">
                   The manufacturing of fast-apparel textiles and multi-device electronic assembly yields substantial global emissions footprints.
                 </p>
               </div>
@@ -463,12 +495,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               {/* Clothing Slider */}
               <div className="space-y-2">
                 <div className="flex justify-between items-baseline">
-                  <label className="text-sm font-bold text-emerald-900 font-sans">New Clothing Items Purchased</label>
+                  <label htmlFor="slider-clothing" className="text-sm font-bold text-emerald-900 font-sans">New Clothing Items Purchased</label>
                   <span className="text-xs font-mono font-bold text-emerald-950 bg-white/50 px-2.5 py-1 rounded-lg border border-white/40 shadow-2xs">
                     {data.consumption.clothingPurchasedPerMonth} per month
                   </span>
                 </div>
                 <input
+                  id="slider-clothing"
                   type="range"
                   min="0"
                   max="15"
@@ -477,7 +510,7 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                   onChange={(e) => updateConsumption('clothingPurchasedPerMonth', parseInt(e.target.value) || 0)}
                   className="w-full h-2 bg-emerald-900/10 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
-                <div className="flex justify-between text-[11px] font-mono text-emerald-800/50">
+                <div className="flex justify-between text-[11px] font-mono text-emerald-800">
                   <span>0 items (Circular/Zero buy)</span>
                   <span>Average: 2 items</span>
                   <span>15+ items (Fast fashion)</span>
@@ -487,12 +520,13 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
               {/* Electronics Slider */}
               <div className="space-y-2 pt-4 border-t border-white/30">
                 <div className="flex justify-between items-baseline">
-                  <label className="text-sm font-bold text-emerald-900 font-sans">New Electronic Devices / Gadgets</label>
+                  <label htmlFor="slider-electronics" className="text-sm font-bold text-emerald-900 font-sans">New Electronic Devices / Gadgets</label>
                   <span className="text-xs font-mono font-bold text-emerald-950 bg-white/50 px-2.5 py-1 rounded-lg border border-white/40 shadow-2xs">
                     {data.consumption.electronicsPurchasedPerYear} per year
                   </span>
                 </div>
                 <input
+                  id="slider-electronics"
                   type="range"
                   min="0"
                   max="10"
@@ -501,7 +535,7 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                   onChange={(e) => updateConsumption('electronicsPurchasedPerYear', parseInt(e.target.value) || 0)}
                   className="w-full h-2 bg-emerald-900/10 rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
-                <div className="flex justify-between text-[11px] font-mono text-emerald-800/50">
+                <div className="flex justify-between text-[11px] font-mono text-emerald-800">
                   <span>0 (Repair-first focus)</span>
                   <span>Average: 1 device</span>
                   <span>10+ devices</span>
@@ -510,8 +544,8 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
 
               {/* Recycling Habits */}
               <div className="space-y-2 pt-4 border-t border-white/30">
-                <label className="text-sm font-bold text-emerald-900 font-sans">Weekly Recycling Routine</label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label id="label-recycling-routine" className="text-sm font-bold text-emerald-900 font-sans">Weekly Recycling Routine</label>
+                <div role="radiogroup" aria-labelledby="label-recycling-routine" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
                     { id: 'everything', label: 'Obsessive Recycler', desc: 'Sort papers, tins, and organic matter' },
                     { id: 'some', label: 'Average Sorter', desc: 'Recycle easy materials occasionally' },
@@ -520,15 +554,17 @@ export default function CalculatorTab({ data, onChange, onReset }: CalculatorTab
                     <button
                       key={item.id}
                       type="button"
+                      role="radio"
+                      aria-checked={data.consumption.recyclingHabit === item.id}
                       onClick={() => updateConsumption('recyclingHabit', item.id)}
                       className={`p-3.5 rounded-2xl border text-left flex flex-col justify-between transition ${
                         data.consumption.recyclingHabit === item.id
                           ? 'border-emerald-600 bg-white/70 text-emerald-950 shadow-2xs'
-                          : 'border-white/30 hover:border-white/50 text-emerald-900/60 bg-white/20'
+                          : 'border-white/30 hover:border-white/50 text-emerald-900 bg-white/20'
                       }`}
                     >
                       <span className="text-xs font-bold leading-none">{item.label}</span>
-                      <span className="text-[10px] text-emerald-800/50 mt-1.5 font-mono leading-relaxed">{item.desc}</span>
+                      <span className="text-[10px] text-emerald-850 mt-1.5 font-mono leading-relaxed">{item.desc}</span>
                     </button>
                   ))}
                 </div>

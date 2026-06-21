@@ -28,9 +28,9 @@ export default function PledgesTab({ pledges, onTogglePledge }: PledgesTabProps)
   // Difficulty pill rendering helper
   const getDiffPill = (diff: CompactPledge['difficulty']) => {
     const config = {
-      easy: 'bg-emerald-65/20 text-emerald-900 border-emerald-400/20',
-      medium: 'bg-amber-65/20 text-amber-900 border-amber-400/20',
-      hard: 'bg-rose-65/20 text-rose-900 border-rose-400/20',
+      easy: 'bg-emerald-500/10 text-emerald-900 border-emerald-400/20',
+      medium: 'bg-amber-500/10 text-amber-900 border-amber-400/20',
+      hard: 'bg-rose-500/10 text-rose-900 border-rose-400/20',
     };
     return config[diff] || 'bg-white/20 text-emerald-900';
   };
@@ -72,7 +72,7 @@ export default function PledgesTab({ pledges, onTogglePledge }: PledgesTabProps)
       {/* Filter Action Row */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 glass-panel p-4 rounded-2xl border border-white/30 shadow-xs">
         {/* Category Filters */}
-        <div className="flex flex-wrap gap-1.5">
+        <div role="tablist" aria-label="Category Filters" className="flex flex-wrap gap-1.5">
           {[
             { id: 'all', label: 'All Fields' },
             { id: 'transport', label: 'Transit' },
@@ -82,12 +82,16 @@ export default function PledgesTab({ pledges, onTogglePledge }: PledgesTabProps)
           ].map((cat) => (
             <button
               key={cat.id}
+              id={`tab-pledge-cat-${cat.id}`}
+              role="tab"
+              aria-selected={catFilter === cat.id}
+              aria-controls="pledge-grid"
               type="button"
               onClick={() => setCatFilter(cat.id as FilterCat)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold tracking-wide transition ${
                 catFilter === cat.id
                   ? 'bg-emerald-800 text-white shadow-xs'
-                  : 'bg-white/20 text-emerald-950/70 hover:bg-white/30 hover:text-emerald-950'
+                  : 'bg-white/20 text-emerald-900 hover:bg-white/30 hover:text-emerald-950'
               }`}
             >
               {cat.label}
@@ -97,8 +101,8 @@ export default function PledgesTab({ pledges, onTogglePledge }: PledgesTabProps)
 
         {/* Difficulty Filters */}
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold text-emerald-900/75 font-sans">Difficulty :</span>
-          <div className="flex bg-white/20 p-1 rounded-xl border border-white/30 backdrop-blur-md">
+          <span className="text-xs font-bold text-emerald-900 font-sans">Difficulty :</span>
+          <div role="tablist" aria-label="Difficulty Filters" className="flex bg-white/20 p-1 rounded-xl border border-white/30 backdrop-blur-md">
             {[
               { id: 'all', label: 'All' },
               { id: 'easy', label: 'Easy' },
@@ -107,12 +111,16 @@ export default function PledgesTab({ pledges, onTogglePledge }: PledgesTabProps)
             ].map((diff) => (
               <button
                 key={diff.id}
+                id={`tab-pledge-diff-${diff.id}`}
+                role="tab"
+                aria-selected={diffFilter === diff.id}
+                aria-controls="pledge-grid"
                 type="button"
                 onClick={() => setDiffFilter(diff.id as FilterDiff)}
                 className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition ${
                   diffFilter === diff.id
                     ? 'bg-white/70 text-emerald-950 shadow-2xs'
-                    : 'text-emerald-900/60 hover:text-emerald-950'
+                    : 'text-emerald-900 hover:text-emerald-950'
                 }`}
               >
                 {diff.label}
@@ -123,12 +131,12 @@ export default function PledgesTab({ pledges, onTogglePledge }: PledgesTabProps)
       </div>
 
       {/* Pledge Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="pledge-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredPledges.length === 0 ? (
           <div className="col-span-full py-16 text-center glass-panel rounded-[32px] border-white/30 bg-white/20 animate-fade-in">
-            <ShieldCheck className="w-12 h-12 text-emerald-800/20 mx-auto" />
+            <ShieldCheck className="w-12 h-12 text-emerald-800/20 mx-auto" aria-hidden="true" />
             <span className="text-sm font-bold text-emerald-950 font-display block mt-3">No matching pledges found</span>
-            <p className="text-xs text-emerald-800/60 mt-1 max-w-xs mx-auto font-sans font-medium">
+            <p className="text-xs text-emerald-800 mt-1 max-w-xs mx-auto font-sans font-medium">
               Try adjusting your difficulty or category options to unlock high-impact sustainability commitments.
             </p>
           </div>
@@ -156,21 +164,23 @@ export default function PledgesTab({ pledges, onTogglePledge }: PledgesTabProps)
                 </div>
 
                 <h4 className="text-base font-bold text-emerald-950 font-display leading-tight">{pledge.title}</h4>
-                <p className="text-xs text-emerald-905/70 mt-1 leading-relaxed font-sans font-medium min-h-[50px]">{pledge.description}</p>
+                <p className="text-xs text-emerald-900 mt-1 leading-relaxed font-sans font-medium min-h-[50px]">{pledge.description}</p>
               </div>
 
               {/* Carbon rating and bottom pledges triggers */}
               <div className="mt-5 pt-4 border-t border-white/20 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] text-emerald-800/60 font-mono block font-bold">ANNUAL CO₂ SAVED</span>
+                  <span className="text-[10px] text-emerald-800 font-mono block font-bold">ANNUAL CO₂ SAVED</span>
                   <span className="text-sm font-bold text-emerald-800 font-mono flex items-center gap-0.5">
-                    <Leaf className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                    <Leaf className="w-3.5 h-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
                     -{pledge.co2SavingKgPerYear} kg / yr
                   </span>
                 </div>
 
                 <button
                   type="button"
+                  role="checkbox"
+                  aria-checked={pledge.pledged}
                   onClick={() => onTogglePledge(pledge.id)}
                   className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1 leading-none ${
                     pledge.pledged
@@ -180,12 +190,12 @@ export default function PledgesTab({ pledges, onTogglePledge }: PledgesTabProps)
                 >
                   {pledge.pledged ? (
                     <>
-                      <Check className="w-3.5 h-3.5" />
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
                       Pledged
                     </>
                   ) : (
                     <>
-                      <Plus className="w-3.5 h-3.5" />
+                      <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                       Commit
                     </>
                   )}

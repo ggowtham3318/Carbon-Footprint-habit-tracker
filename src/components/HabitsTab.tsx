@@ -70,23 +70,26 @@ export default function HabitsTab({ logs, onToggleHabit, streak }: HabitsTabProp
         
         {/* Calendar Bar */}
         <div>
-          <h3 className="text-xs font-mono text-emerald-800/60 uppercase tracking-widest mb-3 font-bold">Commitment Timeline</h3>
-          <div className="flex justify-between gap-1 bg-white/20 p-1.5 rounded-2xl border border-white/30 backdrop-blur-md">
+          <h3 className="text-xs font-mono text-emerald-800 uppercase tracking-widest mb-3 font-bold">Commitment Timeline</h3>
+          <div role="tablist" aria-label="Commitment Timeline" className="flex justify-between gap-1 bg-white/20 p-1.5 rounded-2xl border border-white/30 backdrop-blur-md">
             {pastDays.map((day) => {
               const active = selectedDate === day.dateStr;
               const hasLog = isLogged(day.dateStr);
               return (
                 <button
                   key={day.dateStr}
+                  id={`tab-day-${day.dateStr}`}
+                  role="tab"
+                  aria-selected={active}
                   type="button"
                   onClick={() => setSelectedDate(day.dateStr)}
                   className={`flex-1 flex flex-col items-center py-2.5 rounded-xl transition ${
                     active
-                      ? 'bg-emerald-850 text-white shadow-xs'
+                      ? 'bg-emerald-800 text-white shadow-xs'
                       : 'hover:bg-white/30 text-emerald-950/70'
                   }`}
                 >
-                  <span className={`text-[10px] font-mono leading-none ${active ? 'text-emerald-100/80' : 'text-emerald-800/60'}`}>
+                  <span className={`text-[10px] font-mono leading-none ${active ? 'text-emerald-100' : 'text-emerald-800'}`}>
                     {day.dayLabel}
                   </span>
                   <span className="text-sm font-black font-display mt-1 leading-none">{day.dayNum}</span>
@@ -105,12 +108,12 @@ export default function HabitsTab({ logs, onToggleHabit, streak }: HabitsTabProp
             <h4 className="text-lg font-black text-emerald-950 font-display">
               {formatDateLabel(selectedDate)}
             </h4>
-            <p className="text-xs text-emerald-800/70 font-sans mt-0.5">
+            <p className="text-xs text-emerald-800 font-sans mt-0.5">
               Log daily sustainable choices to see immediate savings accumulators.
             </p>
           </div>
           <div className="text-right">
-            <span className="text-[10px] font-bold text-emerald-800/60 font-mono tracking-wider">HABITS LOGGED</span>
+            <span className="text-[10px] font-bold text-emerald-805 font-mono tracking-wider">HABITS LOGGED</span>
             <span className="text-lg font-black font-mono text-emerald-950 block">
               {totalChecked} / {ECO_HABITS.length}
             </span>
@@ -122,10 +125,10 @@ export default function HabitsTab({ logs, onToggleHabit, streak }: HabitsTabProp
           {ECO_HABITS.map((habit) => {
             const checked = checkedIds.includes(habit.id);
             const categoryMeta = {
-              transport: { bg: 'bg-blue-65/20 text-blue-900 border border-blue-400/20', label: 'Transit' },
-              energy: { bg: 'bg-amber-65/20 text-amber-900 border border-amber-400/20', label: 'Home Energy' },
-              food: { bg: 'bg-emerald-65/20 text-emerald-900 border border-emerald-400/20', label: 'Food Intake' },
-              consumption: { bg: 'bg-pink-65/20 text-pink-900 border border-pink-400/20', label: 'Consumption' },
+              transport: { bg: 'bg-blue-500/10 text-blue-900 border border-blue-400/20', label: 'Transit' },
+              energy: { bg: 'bg-amber-500/10 text-amber-900 border border-amber-400/20', label: 'Home Energy' },
+              food: { bg: 'bg-emerald-500/10 text-emerald-900 border border-emerald-400/20', label: 'Food Intake' },
+              consumption: { bg: 'bg-pink-500/10 text-pink-900 border border-pink-400/20', label: 'Consumption' },
             };
             const meta = categoryMeta[habit.category] || { bg: 'bg-white/20 text-emerald-900', label: 'Eco' };
 
@@ -133,6 +136,8 @@ export default function HabitsTab({ logs, onToggleHabit, streak }: HabitsTabProp
               <button
                 key={habit.id}
                 type="button"
+                role="checkbox"
+                aria-checked={checked}
                 onClick={() => onToggleHabit(selectedDate, habit.id)}
                 className={`w-full p-4 rounded-2xl border text-left flex items-start gap-4 transition group ${
                   checked
@@ -159,12 +164,12 @@ export default function HabitsTab({ logs, onToggleHabit, streak }: HabitsTabProp
                       {meta.label}
                     </span>
                   </div>
-                  <p className="text-xs text-emerald-900/70 mt-1 leading-relaxed font-sans block max-w-xl font-medium">
+                  <p className="text-xs text-emerald-900 mt-1 leading-relaxed font-sans block max-w-xl font-medium">
                     {habit.description}
                   </p>
                   
                   {/* Values offsets */}
-                  <div className="flex items-center gap-3 mt-2.5 text-[10px] font-mono font-bold text-emerald-800/60">
+                  <div className="flex items-center gap-3 mt-2.5 text-[10px] font-mono font-bold text-emerald-800">
                     <span className="flex items-center gap-1">
                       <Leaf className="w-3 h-3 text-emerald-700" />
                       Saves {habit.co2SavingGrams}g CO₂e

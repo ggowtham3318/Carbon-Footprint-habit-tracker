@@ -168,7 +168,7 @@ export default function InsightsTab({ footprint, currentHabits, pledgedIds }: In
           {/* Main advice view panel (8 columns) */}
           <div className="glass-panel rounded-[32px] lg:col-span-8 overflow-hidden shadow-xs">
             {/* Custom Horizontal Toggles for Category Advice */}
-            <div className="flex border-b border-white/30 bg-white/20 p-2 gap-1 overflow-x-auto select-none">
+            <div role="tablist" aria-label="Advisor Categories" className="flex border-b border-white/30 bg-white/20 p-2 gap-1 overflow-x-auto select-none">
               {[
                 { id: 'co2', label: 'Emissions Analysis', icon: <Compass className="w-4 h-4" /> },
                 { id: 'transport', label: 'Travel Guidance', icon: <Car className="w-4 h-4" /> },
@@ -178,11 +178,15 @@ export default function InsightsTab({ footprint, currentHabits, pledgedIds }: In
               ].map((sub) => (
                 <button
                   key={sub.id}
+                  id={`tab-insight-${sub.id}`}
+                  role="tab"
+                  aria-selected={selectedSubTab === sub.id}
+                  aria-controls={`panel-insight-${sub.id}`}
                   onClick={() => setSelectedSubTab(sub.id as any)}
                   className={`flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl text-xs font-bold whitespace-nowrap transition ${
                     selectedSubTab === sub.id
                       ? 'bg-white/70 text-emerald-950 border border-white/40 shadow-xs'
-                      : 'text-emerald-900/60 hover:bg-white/30 hover:text-emerald-950'
+                      : 'text-emerald-900 hover:bg-white/30 hover:text-emerald-950'
                   }`}
                 >
                   {sub.icon}
@@ -194,22 +198,22 @@ export default function InsightsTab({ footprint, currentHabits, pledgedIds }: In
             {/* Custom advisory sub panel screens */}
             <div className="p-6 sm:p-8 min-h-[300px]">
               {selectedSubTab === 'co2' && (
-                <div className="space-y-4 animate-fade-in text-emerald-950">
-                  <span className="text-[10px] font-mono text-emerald-800/60 uppercase tracking-widest font-bold block">Carbon Profile Report</span>
+                <div id="panel-insight-co2" role="tabpanel" aria-labelledby="tab-insight-co2" className="space-y-4 animate-fade-in text-emerald-950">
+                  <span className="text-[10px] font-mono text-emerald-800 uppercase tracking-widest font-bold block">Carbon Profile Report</span>
                   <p className="text-sm text-emerald-950 leading-relaxed font-sans font-semibold bg-white/40 p-5 rounded-2xl border border-white/40 shadow-2xs">
                     {insights.co2ScoreAnalysis}
                   </p>
-                  <p className="text-xs text-emerald-800/60 leading-relaxed pt-2 font-medium">
+                  <p className="text-xs text-emerald-800 leading-relaxed pt-2 font-medium">
                     This evaluation factors your actual transport miles, flights, electrical appliance draw, home fuel types, and diet segments relative to global threshold constants.
                   </p>
                 </div>
               )}
 
               {selectedSubTab === 'transport' && (
-                <div className="space-y-4 animate-fade-in text-emerald-950">
-                  <span className="text-[10px] font-mono text-blue-800/60 uppercase tracking-widest font-bold block">Travel Optimization advice</span>
-                  <div className="flex items-center gap-3 bg-blue-65/20 px-4 py-3 rounded-2xl border border-blue-400/20">
-                    <Car className="w-5 h-5 text-blue-900 shrink-0" />
+                <div id="panel-insight-transport" role="tabpanel" aria-labelledby="tab-insight-transport" className="space-y-4 animate-fade-in text-emerald-950">
+                  <span className="text-[10px] font-mono text-blue-800 uppercase tracking-widest font-bold block">Travel Optimization advice</span>
+                  <div className="flex items-center gap-3 bg-blue-500/10 px-4 py-3 rounded-2xl border border-blue-400/20">
+                    <Car className="w-5 h-5 text-blue-900 shrink-0" aria-hidden="true" />
                     <span className="text-xs font-bold text-blue-950 font-display">Commute Smart</span>
                   </div>
                   <p className="text-xs text-emerald-950 leading-relaxed font-sans whitespace-pre-line bg-white/40 p-5 rounded-2xl border border-white/40 shadow-2xs font-semibold">
@@ -219,10 +223,10 @@ export default function InsightsTab({ footprint, currentHabits, pledgedIds }: In
               )}
 
               {selectedSubTab === 'energy' && (
-                <div className="space-y-4 animate-fade-in text-emerald-950">
-                  <span className="text-[10px] font-mono text-amber-800/60 uppercase tracking-widest font-bold block">Home power optimization</span>
-                  <div className="flex items-center gap-3 bg-amber-65/20 px-4 py-3 rounded-2xl border border-amber-400/20">
-                    <Flame className="w-5 h-5 text-amber-900 shrink-0" />
+                <div id="panel-insight-energy" role="tabpanel" aria-labelledby="tab-insight-energy" className="space-y-4 animate-fade-in text-emerald-950">
+                  <span className="text-[10px] font-mono text-amber-800 uppercase tracking-widest font-bold block">Home power optimization</span>
+                  <div className="flex items-center gap-3 bg-amber-500/10 px-4 py-3 rounded-2xl border border-amber-400/20">
+                    <Flame className="w-5 h-5 text-amber-900 shrink-0" aria-hidden="true" />
                     <span className="text-xs font-bold text-amber-950 font-display">Appliance power sweeps</span>
                   </div>
                   <p className="text-xs text-emerald-950 leading-relaxed font-sans whitespace-pre-line bg-white/40 p-5 rounded-2xl border border-white/40 shadow-2xs font-semibold">
@@ -232,10 +236,10 @@ export default function InsightsTab({ footprint, currentHabits, pledgedIds }: In
               )}
 
               {selectedSubTab === 'food' && (
-                <div className="space-y-4 animate-fade-in text-emerald-950">
-                  <span className="text-[10px] font-mono text-emerald-800/60 uppercase tracking-widest font-bold block">Agricultural offset tips</span>
-                  <div className="flex items-center gap-3 bg-emerald-65/25 px-4 py-3 rounded-2xl border border-emerald-400/20">
-                    <Apple className="w-5 h-5 text-emerald-900 shrink-0" />
+                <div id="panel-insight-food" role="tabpanel" aria-labelledby="tab-insight-food" className="space-y-4 animate-fade-in text-emerald-950">
+                  <span className="text-[10px] font-mono text-emerald-800 uppercase tracking-widest font-bold block">Agricultural offset tips</span>
+                  <div className="flex items-center gap-3 bg-emerald-500/15 px-4 py-3 rounded-2xl border border-emerald-400/20">
+                    <Apple className="w-5 h-5 text-emerald-900 shrink-0" aria-hidden="true" />
                     <span className="text-xs font-bold text-emerald-950 font-display">Dietary Adjustments</span>
                   </div>
                   <p className="text-xs text-emerald-950 leading-relaxed font-sans whitespace-pre-line bg-white/40 p-5 rounded-2xl border border-white/40 shadow-2xs font-semibold">
@@ -245,10 +249,10 @@ export default function InsightsTab({ footprint, currentHabits, pledgedIds }: In
               )}
 
               {selectedSubTab === 'consumption' && (
-                <div className="space-y-4 animate-fade-in text-emerald-950">
-                  <span className="text-[10px] font-mono text-pink-800/60 uppercase tracking-widest font-bold block">Circular Lifestyle advice</span>
-                  <div className="flex items-center gap-3 bg-pink-65/20 px-4 py-3 rounded-2xl border border-pink-400/20">
-                    <ShoppingBag className="w-5 h-5 text-pink-900 shrink-0" />
+                <div id="panel-insight-consumption" role="tabpanel" aria-labelledby="tab-insight-consumption" className="space-y-4 animate-fade-in text-emerald-950">
+                  <span className="text-[10px] font-mono text-pink-800 uppercase tracking-widest font-bold block">Circular Lifestyle advice</span>
+                  <div className="flex items-center gap-3 bg-pink-500/10 px-4 py-3 rounded-2xl border border-pink-400/20">
+                    <ShoppingBag className="w-5 h-5 text-pink-900 shrink-0" aria-hidden="true" />
                     <span className="text-xs font-bold text-pink-950 font-display">Conscious Spending</span>
                   </div>
                   <p className="text-xs text-emerald-950 leading-relaxed font-sans whitespace-pre-line bg-white/40 p-5 rounded-2xl border border-white/40 shadow-2xs font-semibold">

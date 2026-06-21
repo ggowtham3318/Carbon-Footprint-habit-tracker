@@ -73,21 +73,21 @@ export default function OverviewTab({
         <div id="overview-hero-card" className="glass-panel rounded-[32px] p-6 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono text-emerald-900/60 uppercase tracking-widest font-bold">Total Carbon Footprint</span>
+              <span className="text-xs font-mono text-emerald-900 uppercase tracking-widest font-bold">Total Carbon Footprint</span>
               <div className="p-2.5 bg-emerald-600/10 text-emerald-700 rounded-xl border border-emerald-500/10">
-                <Leaf className="w-5 h-5 animate-pulse" />
+                <Leaf className="w-5 h-5 animate-pulse" aria-hidden="true" />
               </div>
             </div>
             <div className="flex items-baseline gap-1">
               <span className="text-5xl font-display font-black text-emerald-950 tracking-tight">{footprint.total}</span>
-              <span className="text-sm text-emerald-800/80 font-bold">Tons CO₂e/yr</span>
+              <span className="text-sm text-emerald-800 font-bold">Tons CO₂e/yr</span>
             </div>
-            <p className="text-xs text-emerald-900/80 mt-3 font-sans leading-relaxed">
+            <p className="text-xs text-emerald-905 mt-3 font-sans leading-relaxed">
               Your annual emissions estimate. Global target limit to curve climate change is <span className="font-bold text-emerald-700">2.0 Tons</span>.
             </p>
           </div>
           <div className="mt-5 pt-4 border-t border-white/45 flex items-center justify-between text-xs font-mono">
-            <span className="text-emerald-800/60 font-bold">Status :</span>
+            <span className="text-emerald-800 font-bold">Status :</span>
             <span className={`px-2.5 py-1 rounded-full font-sans font-bold text-[10px] uppercase tracking-wide border ${rank.bg}`}>
               {rank.title}
             </span>
@@ -98,29 +98,29 @@ export default function OverviewTab({
         <div id="overview-streak-card" className="glass-panel rounded-[32px] p-6 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono text-emerald-900/60 uppercase tracking-widest font-bold">Sustainable Habits</span>
+              <span className="text-xs font-mono text-emerald-900 uppercase tracking-widest font-bold">Sustainable Habits</span>
               <div className="p-2.5 bg-amber-500/10 text-amber-700 rounded-xl border border-amber-500/10">
-                <Flame className="w-5 h-5" />
+                <Flame className="w-5 h-5" aria-hidden="true" />
               </div>
             </div>
             <div className="flex items-center gap-4">
               <div className="flex items-baseline gap-1">
                 <span className="text-5xl font-display font-black text-amber-700 tracking-tight">{streak}</span>
-                <span className="text-xs text-amber-900/80 font-bold">day streak</span>
+                <span className="text-xs text-amber-900 font-bold">day streak</span>
               </div>
               <div className="border-l border-white/40 pl-4 py-1">
-                <div className="text-xs text-emerald-900 flex items-center gap-1.5 font-bold">
-                  <Award className="w-4 h-4 text-emerald-700" />
+                <div className="text-xs text-emerald-950 flex items-center gap-1.5 font-bold">
+                  <Award className="w-4 h-4 text-emerald-700" aria-hidden="true" />
                   <span>{totalPoints} pts</span>
                 </div>
               </div>
             </div>
-            <p className="text-xs text-emerald-900/80 mt-4 leading-relaxed font-sans">
+            <p className="text-xs text-emerald-955 mt-4 leading-relaxed font-sans">
               Today: <span className="font-bold text-emerald-950">{habitsCompletedToday} / {totalHabitsCount}</span> sustainable habits checked. Multiplier activates after 3 days!
             </p>
           </div>
-          <div className="mt-5 pt-4 border-t border-white/45 flex items-center gap-2 text-xs text-emerald-800/60 font-mono font-bold">
-            <Calendar className="w-4 h-4 text-emerald-700" />
+          <div className="mt-5 pt-4 border-t border-white/45 flex items-center gap-2 text-xs text-emerald-800 font-mono font-bold">
+            <Calendar className="w-4 h-4 text-emerald-700" aria-hidden="true" />
             <span>Consistency trains long-term muscle.</span>
           </div>
         </div>
@@ -129,21 +129,21 @@ export default function OverviewTab({
         <div id="overview-pledge-card" className="glass-panel rounded-[32px] p-6 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono text-emerald-900/60 uppercase tracking-widest font-bold">Pledged Reductions</span>
+              <span className="text-xs font-mono text-emerald-900 uppercase tracking-widest font-bold">Pledged Reductions</span>
               <div className="p-2.5 bg-sky-500/10 text-sky-700 rounded-xl border border-sky-500/10">
-                <TrendingDown className="w-5 h-5" />
+                <TrendingDown className="w-5 h-5" aria-hidden="true" />
               </div>
             </div>
             <div className="flex items-baseline gap-1">
               <span className="text-5xl font-display font-black text-sky-700 tracking-tight">{(pledgedSavingKg / 1000).toFixed(2)}</span>
-              <span className="text-xs text-sky-900/85 font-bold">Tons / yr Pledges</span>
+              <span className="text-xs text-sky-900 font-bold">Tons / yr Pledges</span>
             </div>
-            <p className="text-xs text-emerald-900/80 mt-3 font-sans leading-relaxed">
+            <p className="text-xs text-emerald-955 mt-3 font-sans leading-relaxed">
               Potential emissions wiped out annually if you carry out your active commitments.
             </p>
           </div>
-          <div className="mt-5 pt-4 border-t border-white/45 flex items-center gap-2 text-xs text-emerald-800/60 font-mono font-bold">
-            <Goal className="w-4 h-4 text-emerald-700" />
+          <div className="mt-5 pt-4 border-t border-white/45 flex items-center gap-2 text-xs text-emerald-800 font-mono font-bold">
+            <Goal className="w-4 h-4 text-emerald-700" aria-hidden="true" />
             <span>Active commitments in Pledges Hub.</span>
           </div>
         </div>
@@ -197,12 +197,12 @@ export default function OverviewTab({
         <div className="glass-panel rounded-[32px] p-6 shadow-xs lg:col-span-4 flex flex-col justify-between">
           <div>
             <h3 className="text-base font-bold text-emerald-950 font-display">Emissions Breakdown</h3>
-            <p className="text-xs text-emerald-800/60 mt-0.5 font-sans font-bold">Percentage impact by lifestyle sector.</p>
+            <p className="text-xs text-emerald-800 mt-0.5 font-sans font-bold">Percentage impact by lifestyle sector.</p>
           </div>
           {pieData.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center py-10">
-              <Leaf className="w-12 h-12 text-emerald-900/30 animate-bounce" />
-              <p className="text-xs text-emerald-800/40 mt-2 font-mono font-bold">No carbon points computed yet</p>
+              <Leaf className="w-12 h-12 text-emerald-900/30 animate-bounce" aria-hidden="true" />
+              <p className="text-xs text-emerald-800 mt-2 font-mono font-bold">No carbon points computed yet</p>
             </div>
           ) : (
             <div className="flex-1 flex flex-col justify-center items-center py-4">
@@ -225,7 +225,7 @@ export default function OverviewTab({
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-[10px] text-emerald-800/60 font-mono font-bold leading-none">TOTAL</span>
+                  <span className="text-[10px] text-emerald-800 font-mono font-bold leading-none">TOTAL</span>
                   <span className="text-xl font-black font-display text-emerald-950 mt-1 leading-none">{footprint.total}t</span>
                 </div>
               </div>
@@ -236,7 +236,7 @@ export default function OverviewTab({
                   const pct = ((item.value / footprint.total) * 100).toFixed(0);
                   return (
                     <div key={index} className="flex items-center justify-between bg-white/35 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/20">
-                      <div className="flex items-center gap-1.5 text-emerald-900/80 font-bold">
+                      <div className="flex items-center gap-1.5 text-emerald-900 font-bold">
                         <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                         <span>{item.name}</span>
                       </div>

@@ -242,24 +242,28 @@ export default function App() {
           {/* Logo element */}
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-emerald-600 rounded-xl text-white shadow-lg shadow-emerald-950/20">
-              <Leaf className="w-5 h-5 animate-spin-slow" />
+              <Leaf className="w-5 h-5 animate-spin-slow" aria-hidden="true" />
             </div>
             <div>
-              <span className="text-lg font-bold text-emerald-950 font-display tracking-tight leading-none block">EcoPrint</span>
-              <span className="text-[10px] text-emerald-800/60 font-mono tracking-wider font-semibold uppercase leading-none block mt-1">Sustainable Future</span>
+              <h1 className="text-lg font-bold text-emerald-950 font-display tracking-tight leading-none block">EcoPrint</h1>
+              <span className="text-[10px] text-emerald-800 font-mono tracking-wider font-semibold uppercase leading-none block mt-1">Sustainable Future</span>
             </div>
           </div>
 
           {/* Desktop Tab links */}
-          <nav className="hidden lg:flex items-center gap-1.5 bg-white/30 backdrop-blur-md p-1 rounded-2xl border border-white/20">
+          <nav role="tablist" aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1.5 bg-white/30 backdrop-blur-md p-1 rounded-2xl border border-white/20">
             {menuOptions.map((opt) => (
               <button
                 key={opt.id}
+                id={`tab-${opt.id}`}
+                role="tab"
+                aria-selected={activeTab === opt.id}
+                aria-controls={`panel-${opt.id}`}
                 onClick={() => setActiveTab(opt.id as any)}
                 className={`flex items-center gap-1.5 px-4.5 py-2 rounded-xl text-xs font-bold tracking-wide transition ${
                   activeTab === opt.id
-                    ? 'bg-emerald-850 text-white shadow-xs'
-                    : 'text-emerald-900/70 hover:text-emerald-950 hover:bg-white/40'
+                    ? 'bg-emerald-800 text-white shadow-xs'
+                    : 'text-emerald-900 hover:text-emerald-950 hover:bg-white/40'
                 }`}
               >
                 {opt.icon}
@@ -270,7 +274,7 @@ export default function App() {
 
           {/* Points display helper */}
           <div className="hidden sm:flex items-center gap-3 bg-emerald-800/15 backdrop-blur-md px-4 py-2 rounded-2xl border border-emerald-500/20">
-            <Award className="w-4 h-4 text-emerald-700" />
+            <Award className="w-4 h-4 text-emerald-700" aria-hidden="true" />
             <span className="text-xs font-bold text-emerald-900 font-mono">{totalPoints} ECO POINTS</span>
           </div>
 
@@ -278,6 +282,8 @@ export default function App() {
           <div className="lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-expanded={isMobileMenuOpen}
+              aria-label="Toggle Navigation Menu"
               className="p-2 text-emerald-900 hover:text-emerald-950 bg-white/40 backdrop-blur-xl rounded-xl border border-white/40"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -295,10 +301,14 @@ export default function App() {
               exit={{ height: 0, opacity: 0 }}
               className="lg:hidden border-t border-white/30 bg-white/60 backdrop-blur-2xl rounded-b-3xl"
             >
-              <div className="px-6 pt-2 pb-6 space-y-2">
+              <div role="tablist" aria-label="Mobile Navigation" className="px-6 pt-2 pb-6 space-y-2">
                 {menuOptions.map((opt) => (
                   <button
                     key={opt.id}
+                    id={`mob-tab-${opt.id}`}
+                    role="tab"
+                    aria-selected={activeTab === opt.id}
+                    aria-controls={`panel-${opt.id}`}
                     onClick={() => {
                       setActiveTab(opt.id as any);
                       setIsMobileMenuOpen(false);
@@ -306,14 +316,14 @@ export default function App() {
                     className={`w-full flex items-center justify-between p-3 rounded-2xl text-xs font-bold tracking-wide transition ${
                       activeTab === opt.id
                         ? 'text-emerald-950 bg-white/70 border border-white/50 shadow-2xs'
-                        : 'text-emerald-800/70 hover:bg-white/30'
+                        : 'text-emerald-800 hover:bg-white/30'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       {opt.icon}
                       <span>{opt.label}</span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-emerald-800/40" />
+                    <ChevronRight className="w-4 h-4 text-emerald-800/40" aria-hidden="true" />
                   </button>
                 ))}
                 
@@ -321,7 +331,7 @@ export default function App() {
                 <div className="pt-3 border-t border-white/20">
                   <div className="flex items-center justify-between bg-emerald-800/10 p-4 rounded-2xl border border-emerald-500/10 text-xs font-bold text-emerald-900">
                     <span className="flex items-center gap-1.5">
-                      <Award className="w-4 h-4" />
+                      <Award className="w-4 h-4" aria-hidden="true" />
                       Accumulated Score
                     </span>
                     <span className="font-mono font-bold">{totalPoints} PTS</span>
@@ -340,6 +350,9 @@ export default function App() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
+            id={`panel-${activeTab}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${activeTab}`}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
